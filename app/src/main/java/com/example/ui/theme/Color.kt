@@ -1,0 +1,30 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Classic Artwork / Museum Atelier Palette (Light)
+val AtelierIvory = Color(0xFFF8F4EC)
+val AtelierParchment = Color(0xFFF1E9D8)
+val AtelierSurfaceLow = Color(0xFFFAF7F0)
+val AtelierCard = Color(0xFFFFFDF8)
+val AtelierInk = Color(0xFF1D222B)
+val AtelierInkMuted = Color(0xFF565D6A)
+val AtelierPrussian = Color(0xFF1F354D)
+val AtelierPrussianLight = Color(0xFFD8E4F0)
+val AtelierGold = Color(0xFFB5892D)
+val AtelierGoldSoft = Color(0xFFF3E7C8)
+val AtelierTerracotta = Color(0xFF9E4B3B)
+val AtelierSage = Color(0xFF47695B)
+val AtelierOutline = Color(0xFFD9CFBC)
+
+// Classic Artwork / Gallery Midnight Palette (Dark)
+val MidnightCanvas = Color(0xFF0E141E)
+val MidnightSurface = Color(0xFF151D2B)
+val MidnightCard = Color(0xFF1C2637)
+val MidnightKey = Color(0xFF243146)
+val MidnightText = Color(0xFFF2ECE1)
+val MidnightTextMuted = Color(0xFFA7B1C2)
+val MidnightGold = Color(0xFFE0B95C)
+val MidnightGoldContainer = Color(0xFF3A2F16)
+val MidnightSlateAccent = Color(0xFF8FB4D8)
+val MidnightOutline = Color(0xFF2D3A4F)

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LumaTyper</string>
+    <string name="app_tagline">Type Beautifully. Paste Intelligently.</string>
+    <string name="ime_service_label">LumaTyper Keyboard</string>
+    <string name="subtype_english">English (QWERTY)</string>
+    <string name="subtype_bangla_avro">Bangla (Avro Phonetic)</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_smart_paste">Smart Paste</string>
+    <string name="nav_languages">Languages</string>
+    <string name="nav_appearance">Themes</string>
+    <string name="nav_privacy">Privacy</string>
+
+    <!-- Setup & Status -->
+    <string name="setup_title">Activate LumaTyper</string>
+    <string name="setup_subtitle">Two quick steps to make LumaTyper your everyday keyboard across Android.</string>
+    <string name="setup_step_1_title">1. Enable LumaTyper</string>
+    <string name="setup_step_1_desc">Open Android Input Method settings and toggle LumaTyper Keyboard on.</string>
+    <string name="setup_step_1_action">Open Keyboard Settings</string>
+    <string name="setup_step_2_title">2. Select as Default</string>
+    <string name="setup_step_2_desc">Switch your active input method to LumaTyper so it opens in every app.</string>
+    <string name="setup_step_2_action">Choose LumaTyper</string>
+    <string name="setup_step_3_title">3. Test Live Typing &amp; Smart Paste</string>
+    <string name="setup_step_3_desc">Try English, Bangla Avro Phonetic, spacebar language swipe, and Smart Paste below.</string>
+    <string name="status_active">Active Default Keyboard</string>
+    <string name="status_enabled_not_default">Enabled — Tap to Select as Default</string>
+    <string name="status_not_enabled">Not Enabled Yet</string>
+
+    <!-- Smart Paste -->
+    <string name="smart_paste_title">Smart Paste</string>
+    <string name="smart_paste_start">Start Smart Paste</string>
+    <string name="smart_paste_instant">Instant Paste</string>
+    <string name="smart_paste_pause">Pause</string>
+    <string name="smart_paste_resume">Resume</string>
+    <string name="smart_paste_stop">Stop</string>
+    <string name="smart_paste_restart">Restart</string>
+    <string name="smart_paste_disclaimer">Note: Smart Paste inserts text progressively through Android\'s standard InputConnection API for natural-paced entry. Individual third-party apps may handle programmatic commits differently from physical keypresses.</string>
+    <string name="privacy_sensitive_notice">Password / sensitive field detected. Learning and clipboard actions are automatically paused.</string>
+</resources>

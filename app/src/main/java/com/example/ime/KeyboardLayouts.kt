@@ -1,0 +1,157 @@
+package com.example.ime
+
+import com.example.core.model.KeyboardLanguage
+
+data class KeySpec(
+    val primary: String,
+    val hint: String? = null,
+    val longPressOptions: List<String> = emptyList(),
+    val weight: Float = 1f
+)
+
+object KeyboardLayouts {
+
+    val englishNumbersRow: List<KeySpec> = listOf(
+        KeySpec("1", longPressOptions = listOf("¹", "½", "⅓")),
+        KeySpec("2", longPressOptions = listOf("²", "⅔")),
+        KeySpec("3", longPressOptions = listOf("³", "¾")),
+        KeySpec("4", longPressOptions = listOf("⁴")),
+        KeySpec("5"),
+        KeySpec("6"),
+        KeySpec("7"),
+        KeySpec("8"),
+        KeySpec("9"),
+        KeySpec("0", longPressOptions = listOf("°", "∅"))
+    )
+
+    val banglaNumbersRow: List<KeySpec> = listOf(
+        KeySpec("১", hint = "1", longPressOptions = listOf("1")),
+        KeySpec("২", hint = "2", longPressOptions = listOf("2")),
+        KeySpec("৩", hint = "3", longPressOptions = listOf("3")),
+        KeySpec("৪", hint = "4", longPressOptions = listOf("4")),
+        KeySpec("৫", hint = "5", longPressOptions = listOf("5")),
+        KeySpec("৬", hint = "6", longPressOptions = listOf("6")),
+        KeySpec("৭", hint = "7", longPressOptions = listOf("7")),
+        KeySpec("৮", hint = "8", longPressOptions = listOf("8")),
+        KeySpec("৯", hint = "9", longPressOptions = listOf("9")),
+        KeySpec("০", hint = "0", longPressOptions = listOf("0"))
+    )
+
+    fun letterRows(language: KeyboardLanguage): List<List<KeySpec>> {
+        return when (language) {
+            KeyboardLanguage.ENGLISH -> englishLetterRows
+            KeyboardLanguage.BANGLA_AVRO -> banglaAvroLetterRows
+        }
+    }
+
+    private val englishLetterRows: List<List<KeySpec>> = listOf(
+        listOf(
+            KeySpec("q", hint = "1", longPressOptions = listOf("1")),
+            KeySpec("w", hint = "2", longPressOptions = listOf("2")),
+            KeySpec("e", hint = "3", longPressOptions = listOf("3", "é", "è", "ê", "ë")),
+            KeySpec("r", hint = "4", longPressOptions = listOf("4")),
+            KeySpec("t", hint = "5", longPressOptions = listOf("5")),
+            KeySpec("y", hint = "6", longPressOptions = listOf("6", "ÿ")),
+            KeySpec("u", hint = "7", longPressOptions = listOf("7", "ú", "ù", "û", "ü")),
+            KeySpec("i", hint = "8", longPressOptions = listOf("8", "í", "ì", "î", "ï")),
+            KeySpec("o", hint = "9", longPressOptions = listOf("9", "ó", "ò", "ô", "ö", "ø")),
+            KeySpec("p", hint = "0", longPressOptions = listOf("0"))
+        ),
+        listOf(
+            KeySpec("a", hint = "@", longPressOptions = listOf("@", "á", "à", "â", "ä", "æ")),
+            KeySpec("s", hint = "#", longPressOptions = listOf("#", "ß", "$")),
+            KeySpec("d", hint = "$", longPressOptions = listOf("$")),
+            KeySpec("f", hint = "%", longPressOptions = listOf("%")),
+            KeySpec("g", hint = "&", longPressOptions = listOf("&")),
+            KeySpec("h", hint = "-", longPressOptions = listOf("-", "—")),
+            KeySpec("j", hint = "+", longPressOptions = listOf("+")),
+            KeySpec("k", hint = "(", longPressOptions = listOf("(")),
+            KeySpec("l", hint = ")", longPressOptions = listOf(")"))
+        ),
+        listOf(
+            KeySpec("z", hint = "*", longPressOptions = listOf("*")),
+            KeySpec("x", hint = "\"", longPressOptions = listOf("\"")),
+            KeySpec("c", hint = "'", longPressOptions = listOf("'", "ç", "©")),
+            KeySpec("v", hint = ":", longPressOptions = listOf(":")),
+            KeySpec("b", hint = ";", longPressOptions = listOf(";")),
+            KeySpec("n", hint = "!", longPressOptions = listOf("!", "ñ")),
+            KeySpec("m", hint = "?", longPressOptions = listOf("?"))
+        )
+    )
+
+    // Avro Phonetic uses QWERTY Roman keys with subtle Bangla phonetic hints & Avro-case long-press helpers
+    private val banglaAvroLetterRows: List<List<KeySpec>> = listOf(
+        listOf(
+            KeySpec("q", hint = "ক", longPressOptions = listOf("১", "ক")),
+            KeySpec("w", hint = "্ব", longPressOptions = listOf("২", "্ব", "ও")),
+            KeySpec("e", hint = "ে", longPressOptions = listOf("৩", "এ", "ে")),
+            KeySpec("r", hint = "র", longPressOptions = listOf("R", "rri", "ড়", "ঢ়", "ঋ")),
+            KeySpec("t", hint = "ত", longPressOptions = listOf("T", "Th", "t`", "ট", "ঠ", "ৎ")),
+            KeySpec("y", hint = "য়", longPressOptions = listOf("Y", "্য", "য়")),
+            KeySpec("u", hint = "ু", longPressOptions = listOf("U", "উ", "ঊ", "ূ")),
+            KeySpec("i", hint = "ি", longPressOptions = listOf("I", "ই", "ঈ", "ী")),
+            KeySpec("o", hint = "অ", longPressOptions = listOf("O", "ও", "ো", "OI", "OU")),
+            KeySpec("p", hint = "প", longPressOptions = listOf("ph", "প", "ফ"))
+        ),
+        listOf(
+            KeySpec("a", hint = "া", longPressOptions = listOf("আ", "া", "@")),
+            KeySpec("s", hint = "স", longPressOptions = listOf("sh", "Sh", "S", "শ", "ষ")),
+            KeySpec("d", hint = "দ", longPressOptions = listOf("D", "Dh", "ড", "ঢ", "ধ")),
+            KeySpec("f", hint = "ফ", longPressOptions = listOf("ফ")),
+            KeySpec("g", hint = "গ", longPressOptions = listOf("gh", "ng", "ঙ", "ং")),
+            KeySpec("h", hint = "হ", longPressOptions = listOf(":", "ঃ", "হ")),
+            KeySpec("j", hint = "জ", longPressOptions = listOf("jh", "jNG", "ঝ", "জ্ঞ")),
+            KeySpec("k", hint = "ক", longPressOptions = listOf("kh", "kkh", "খ", "ক্ষ")),
+            KeySpec("l", hint = "ল", longPressOptions = listOf("ল"))
+        ),
+        listOf(
+            KeySpec("z", hint = "য", longPressOptions = listOf("Z", "্য", "য")),
+            KeySpec("x", hint = "ক্স", longPressOptions = listOf("ক্ষ")),
+            KeySpec("c", hint = "চ", longPressOptions = listOf("ch", "chh", "চ", "ছ")),
+            KeySpec("v", hint = "ভ", longPressOptions = listOf("ভ")),
+            KeySpec("b", hint = "ব", longPressOptions = listOf("bh", "ভ", "ব")),
+            KeySpec("n", hint = "ন", longPressOptions = listOf("N", "ng", "Ng", "NG", "ণ", "ং")),
+            KeySpec("m", hint = "ম", longPressOptions = listOf("^", "ঁ", "ম"))
+        )
+    )
+
+    fun symbolsPage1(language: KeyboardLanguage): List<List<KeySpec>> {
+        val row1 = if (language == KeyboardLanguage.BANGLA_AVRO) {
+            listOf("১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯", "০").map { KeySpec(it) }
+        } else {
+            listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0").map { KeySpec(it) }
+        }
+        val row2 = listOf(
+            KeySpec("@"),
+            KeySpec("#"),
+            KeySpec(if (language == KeyboardLanguage.BANGLA_AVRO) "৳" else "$", longPressOptions = listOf("$", "৳", "€", "£", "¥")),
+            KeySpec("_"),
+            KeySpec("&"),
+            KeySpec("-"),
+            KeySpec("+"),
+            KeySpec("("),
+            KeySpec(")"),
+            KeySpec("/")
+        )
+        val row3 = listOf(
+            KeySpec("*"),
+            KeySpec("\""),
+            KeySpec("'"),
+            KeySpec(":"),
+            KeySpec(";"),
+            KeySpec("!"),
+            KeySpec("?"),
+            KeySpec(if (language == KeyboardLanguage.BANGLA_AVRO) "।" else ".", longPressOptions = listOf("।", ".", "…"))
+        )
+        return listOf(row1, row2, row3)
+    }
+
+    val symbolsPage2: List<List<KeySpec>> = listOf(
+        listOf("~", "`", "|", "•", "√", "π", "÷", "×", "¶", "∆").map { KeySpec(it) },
+        listOf("£", "€", "¥", "৳", "^", "°", "=", "{", "}", "\\").map { KeySpec(it) },
+        listOf("%", "©", "®", "™", "✓", "[", "]", "<", ">").map { KeySpec(it) }
+    )
+
+    val punctuationLongPressEnglish = listOf(".", ",", "?", "!", "…", "'", "\"", ":", ";", "-")
+    val punctuationLongPressBangla = listOf("।", ".", ",", "?", "!", "…", "৳", "ঁ", "ঃ", "—")
+}

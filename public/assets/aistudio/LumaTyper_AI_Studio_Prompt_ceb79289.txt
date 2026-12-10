@@ -1,0 +1,95 @@
+✨ Build LumaTyper: A Beautiful Native Android Keyboard With Smart Paste
+
+🎯 GOAL
+Build a complete, production-ready, installable native Android keyboard app named LumaTyper.
+Tagline: Type Beautifully. Paste Intelligently.
+It must be a real working keyboard, not a UI demo.
+
+🛠 TECH STACK
+Kotlin, Native Android, Jetpack Compose for app UI, InputMethodService, InputConnection, Kotlin Coroutines, DataStore, local storage for dictionaries and optional clipboard history.
+
+⌨️ 1. KEYBOARD AND LANGUAGES
+
+English:
+Standard QWERTY, upper/lowercase, Shift, Caps Lock, numbers/symbols, long-press characters, punctuation shortcuts, autocorrect, predictive text, next-word suggestions.
+
+Bangla Avro Phonetic:
+Real phonetic transliteration, not simple substitution.
+ami -> আমি | bangla -> বাংলা | kemon acho -> কেমন আছো | bhalobashi -> ভালোবাসি | prithibi -> পৃথিবী
+Support যুক্তাক্ষর, কার, ফলা, punctuation, proper Bangla Unicode, Bangla suggestions/corrections, and alternative transliteration options. Use a reliable open-source Avro-compatible engine if available, check its license and attribution, and do not claim full Avro compatibility without testing the real rules.
+
+Language Switch:
+Swipe left/right on spacebar to switch language, tap for space, show a language indicator on the spacebar, smooth animation, remember the last language, instant switching.
+
+🚀 2. SMART PASTE ENGINE (MAIN FEATURE)
+
+Clipboard:
+Dedicated clipboard button. On tap, read the latest system clipboard, not only text copied inside LumaTyper. Show a preview, allow editing, then instant paste or Smart Paste. Support multiline, paragraphs, symbols, emojis, and Bangla. Respect Android clipboard privacy, access only through permitted foreground/default IME and explicit user action, never secretly collect. Optional local clipboard history with user-controlled retention and delete.
+
+Speed Profiles:
+| Profile | Speed | Style |
+| Fast Human | 55-75 WPM | Fast intervals, natural rhythm |
+| Moderate Human | 35-50 WPM | Balanced pace, word/sentence pauses |
+| Slow Human | 20-30 WPM | Long intervals, clear punctuation pauses |
+| Instant | Immediate | Insert all text at once |
+Also add an advanced custom speed controller.
+
+Human Typing Behaviour:
+Variable character intervals, natural rhythm, word-boundary pauses, longer pauses after commas, full stops, sentence ends, paragraphs, and multiline content. Different timing per profile. Use Unicode-safe segmentation, do not split Bangla combining characters, conjuncts, or emoji. Goal is natural-paced entry. Do not claim it reproduces physical keypresses or bypasses app security or anti-automation protections. Some apps may handle programmatic insertion differently.
+
+Controls:
+Start, Pause, Resume, Stop, Restart, live progress, characters done/total, estimated remaining time, selected profile. Cancel instantly. Handle focus loss, field change, or app close safely.
+
+💡 3. MODERN KEYBOARD FEATURES
+
+Emoji: Modern picker, recent emojis, categories, search, frequent emoji suggestions.
+Suggestions: Next-word prediction, context-aware suggestions, English and Bangla corrections, word completion, frequent phrases, auto-capitalization, intelligent punctuation.
+Extras: Optional number row, long-press symbols, clipboard manager, text editing shortcuts, cursor movement with spacebar, Select All, Cut, Copy, Paste, voice typing where Android supports it, optional GIF/sticker support, settings menu.
+Privacy: Never learn or store passwords or sensitive input. Disable learning and clipboard features in password and sensitive fields.
+
+🎨 4. VISUAL DESIGN: CLASSIC ARTWORK AESTHETIC
+Not a generic Android keyboard. Mix classic paintings, artistic textures, vintage aesthetics, parchment details, elegant typography, muted colors, modern minimalism, refined lighting and depth.
+Themes: 1. Classic Art 2. Midnight 3. Parchment 4. Minimal 5. Custom colors/backgrounds
+Keys must stay highly readable in every theme. Use balanced transparency, subtle shadows, rounded corners, and elegant highlights. Avoid overcrowding.
+Animations: Smooth keypress animation and scaling, tactile feedback, animated language switch, suggestion transitions, emoji panel, layout transitions, Smart Paste progress animation, animated cursor, theme transitions, optional sound and haptic feedback. Keep animations lightweight, never slow down typing, and respect reduced-motion and accessibility settings.
+
+📋 5. SMART PASTE INTERFACE
+Before typing, show: copied text preview, text length, character count, word count, selected language, speed selector, Start button.
+During typing, show: live status, progress indicator, selected profile, characters typed/total, Pause and Stop controls. Keep it simple for everyday users.
+
+📱 6. APP DASHBOARD
+Home: Keyboard activation status, current language, default typing speed, theme preview, customization shortcut.
+Smart Paste Settings: Default profile, custom WPM, timing variation, punctuation pauses, paragraph delays, instant paste toggle.
+Language Settings: English, Bangla Avro, switching preferences, dictionary and suggestion preferences.
+Appearance: Themes, keyboard height, key size, background, animation, sound and vibration.
+Privacy: Clipboard history controls, clear history, personal dictionary controls, disable learning, clear stored data.
+Also add a guided setup screen explaining how to enable LumaTyper as the default keyboard.
+
+⚙️ 7. TECHNICAL REQUIREMENTS
+Must work as a genuine Android IME using InputMethodService, InputConnection, ClipboardManager, Coroutines, proper lifecycle, and Unicode-safe processing. Must be selectable in Android settings, work in third-party apps, switch languages without restarting, paste progressively per timing profile, paste instantly in Instant mode, and make Pause/Stop reliable. Do not freeze the keyboard during Smart Paste, do not split Unicode grapheme clusters, handle multiline correctly, never send clipboard or typed data to external servers, and do not request unnecessary Accessibility permissions. Support Android 13 and newer, plus earlier versions where practical. Note honestly that InputConnection commits are not guaranteed to be treated as physical keypresses by every app, and test real apps.
+
+⚡ 8. PERFORMANCE
+Fast startup, minimal memory, no unnecessary background services, smooth on mid-range phones, no crashes or input delays, handle long text without freezing, cancel jobs when the connection becomes invalid, keep progress accurate, and preserve language and theme settings. Never sacrifice responsiveness for animations.
+
+🧱 9. BUILD IN STAGES
+Stage 1: English and Bangla keyboard
+Stage 2: Avro engine and language switching
+Stage 3: Smart Paste engine with all 4 profiles
+Stage 4: Clipboard integration and modern features
+Stage 5: Artistic themes, animations, and dashboard
+Stage 6: Compatibility, Unicode, lifecycle, performance, and privacy testing
+
+Use clean architecture with separate modules for Keyboard UI, Language Engines, Suggestion Engine, Clipboard Manager, Smart Paste Engine, Theme Manager, and Settings.
+Do not use mock data to fake unfinished features. Clearly mark anything needing future work or an external service. Deliver complete source code, Gradle config, AndroidManifest.xml, resources, and build instructions.
+
+✅ FINAL IDENTITY
+App: LumaTyper
+Tagline: Type Beautifully. Paste Intelligently.
+Core Identity: A beautiful artistic keyboard with intelligent multilingual typing and human-paced Smart Paste.
+Prioritize reliable typing, excellent Bangla Avro support, and a genuinely useful Smart Paste engine over extra features.
+
+⚠️ 3 MUST-DO RULES
+1. Avro is core, not optional. Test actual Avro phonetic mappings, not basic Roman to Bangla conversion.
+2. Build the keyboard engine before the artwork. A beautiful keyboard that cannot reliably insert text into third-party apps is not successful.
+3. Test clipboard and Smart Paste independently, especially text copied from Chrome, Facebook, Messenger, and other apps, with Bangla Unicode and emojis.
+Important: LumaTyper can insert text progressively through the Android keyboard interface, but individual apps may still treat it differently from physical human keypresses.

@@ -1,0 +1,266 @@
+package com.example.core.model
+
+enum class KeyboardLanguage(
+    val code: String,
+    val displayName: String,
+    val shortBadge: String,
+    val spacebarLabel: String
+) {
+    ENGLISH(
+        code = "en",
+        displayName = "English",
+        shortBadge = "EN",
+        spacebarLabel = "English"
+    ),
+    BANGLA_AVRO(
+        code = "bn_avro",
+        displayName = "Bangla (Avro)",
+        shortBadge = "বাংলা",
+        spacebarLabel = "বাংলা · Avro"
+    );
+
+    fun toggle(): KeyboardLanguage = when (this) {
+        ENGLISH -> BANGLA_AVRO
+        BANGLA_AVRO -> ENGLISH
+    }
+
+    companion object {
+        fun fromCode(code: String?): KeyboardLanguage =
+            entries.firstOrNull { it.code == code } ?: ENGLISH
+    }
+}
+
+enum class SmartPasteProfile(
+    val id: String,
+    val displayName: String,
+    val wpmRangeLabel: String,
+    val defaultWpm: Int,
+    val variationFraction: Float,
+    val punctuationMultiplier: Float,
+    val paragraphDelayMs: Long,
+    val description: String
+) {
+    FAST_HUMAN(
+        id = "fast_human",
+        displayName = "Fast Human",
+        wpmRangeLabel = "55–75 WPM",
+        defaultWpm = 65,
+        variationFraction = 0.25f,
+        punctuationMultiplier = 2.0f,
+        paragraphDelayMs = 420L,
+        description = "Brisk intervals with natural human rhythm"
+    ),
+    MODERATE_HUMAN(
+        id = "moderate_human",
+        displayName = "Moderate Human",
+        wpmRangeLabel = "35–50 WPM",
+        defaultWpm = 42,
+        variationFraction = 0.32f,
+        punctuationMultiplier = 2.8f,
+        paragraphDelayMs = 680L,
+        description = "Balanced pace with word & sentence pauses"
+    ),
+    SLOW_HUMAN(
+        id = "slow_human",
+        displayName = "Slow Human",
+        wpmRangeLabel = "20–30 WPM",
+        defaultWpm = 25,
+        variationFraction = 0.38f,
+        punctuationMultiplier = 3.6f,
+        paragraphDelayMs = 1050L,
+        description = "Deliberate intervals with clear punctuation pauses"
+    ),
+    INSTANT(
+        id = "instant",
+        displayName = "Instant",
+        wpmRangeLabel = "Immediate",
+        defaultWpm = 0,
+        variationFraction = 0f,
+        punctuationMultiplier = 1.0f,
+        paragraphDelayMs = 0L,
+        description = "Insert all text in a single commit"
+    ),
+    CUSTOM(
+        id = "custom",
+        displayName = "Custom",
+        wpmRangeLabel = "User WPM",
+        defaultWpm = 48,
+        variationFraction = 0.30f,
+        punctuationMultiplier = 2.5f,
+        paragraphDelayMs = 600L,
+        description = "Fine-tuned WPM, jitter, and pause timing"
+    );
+
+    companion object {
+        fun fromId(id: String?): SmartPasteProfile =
+            entries.firstOrNull { it.id == id } ?: MODERATE_HUMAN
+    }
+}
+
+data class SmartPasteConfig(
+    val profile: SmartPasteProfile = SmartPasteProfile.MODERATE_HUMAN,
+    val customWpm: Int = 48,
+    val timingVariation: Float = 0.30f,
+    val punctuationPauseMultiplier: Float = 2.6f,
+    val paragraphDelayMs: Long = 650L,
+    val instantPasteOverride: Boolean = false
+) {
+    val effectiveProfile: SmartPasteProfile
+        get() = if (instantPasteOverride) SmartPasteProfile.INSTANT else profile
+
+    val effectiveWpm: Int
+        get() = when (effectiveProfile) {
+            SmartPasteProfile.CUSTOM -> customWpm.coerceIn(10, 150)
+            else -> effectiveProfile.defaultWpm
+        }
+
+    val effectiveVariation: Float
+        get() = when (effectiveProfile) {
+            SmartPasteProfile.CUSTOM -> timingVariation.coerceIn(0f, 0.65f)
+            else -> effectiveProfile.variationFraction
+        }
+
+    val effectivePunctuationMultiplier: Float
+        get() = when (effectiveProfile) {
+            SmartPasteProfile.CUSTOM -> punctuationPauseMultiplier.coerceIn(1.0f, 5.0f)
+            else -> effectiveProfile.punctuationMultiplier
+        }
+
+    val effectiveParagraphDelayMs: Long
+        get() = when (effectiveProfile) {
+            SmartPasteProfile.CUSTOM -> paragraphDelayMs.coerceIn(0L, 3000L)
+            else -> effectiveProfile.paragraphDelayMs
+        }
+}
+
+enum class SmartPasteStatus {
+    IDLE,
+    RUNNING,
+    PAUSED,
+    COMPLETED,
+    STOPPED,
+    ERROR
+}
+
+data class SmartPasteState(
+    val status: SmartPasteStatus = SmartPasteStatus.IDLE,
+    val fullText: String = "",
+    val clustersDone: Int = 0,
+    val totalClusters: Int = 0,
+    val charsDone: Int = 0,
+    val totalChars: Int = 0,
+    val estimatedRemainingMs: Long = 0L,
+    val activeProfile: SmartPasteProfile = SmartPasteProfile.MODERATE_HUMAN,
+    val errorMessage: String? = null
+) {
+    val progress: Float
+        get() = if (totalClusters <= 0) 0f else (clustersDone.toFloat() / totalClusters.toFloat()).coerceIn(0f, 1f)
+
+    val isActive: Boolean
+        get() = status == SmartPasteStatus.RUNNING || status == SmartPasteStatus.PAUSED
+}
+
+enum class KeyboardThemeType(
+    val id: String,
+    val displayName: String,
+    val subtitle: String
+) {
+    CLASSIC_ART(
+        id = "classic_art",
+        displayName = "Classic Art",
+        subtitle = "Impressionist museum canvas & antique gold"
+    ),
+    MIDNIGHT(
+        id = "midnight",
+        displayName = "Midnight",
+        subtitle = "Starry indigo gallery with brass highlights"
+    ),
+    PARCHMENT(
+        id = "parchment",
+        displayName = "Parchment",
+        subtitle = "Handmade cotton paper & espresso ink"
+    ),
+    MINIMAL(
+        id = "minimal",
+        displayName = "Minimal",
+        subtitle = "Clean modern architectural ivory"
+    ),
+    CUSTOM(
+        id = "custom",
+        displayName = "Custom",
+        subtitle = "Your palette & optional photo backdrop"
+    );
+
+    companion object {
+        fun fromId(id: String?): KeyboardThemeType =
+            entries.firstOrNull { it.id == id } ?: CLASSIC_ART
+    }
+}
+
+enum class SpacebarSwipeMode(val id: String, val label: String) {
+    SWITCH_LANGUAGE("switch_language", "Switch Language"),
+    MOVE_CURSOR("move_cursor", "Move Cursor");
+
+    companion object {
+        fun fromId(id: String?): SpacebarSwipeMode =
+            entries.firstOrNull { it.id == id } ?: SWITCH_LANGUAGE
+    }
+}
+
+data class KeyboardSettings(
+    val language: KeyboardLanguage = KeyboardLanguage.ENGLISH,
+    val themeType: KeyboardThemeType = KeyboardThemeType.CLASSIC_ART,
+    val customBgColor: Long = 0xFF1D2838,
+    val customKeyColor: Long = 0xFF2B3A4E,
+    val customAccentColor: Long = 0xFFD4AF37,
+    val customTextColor: Long = 0xFFF7F2E8,
+    val customBackgroundUri: String? = null,
+    val customOverlayOpacity: Float = 0.42f,
+    val keyboardHeightScale: Float = 1.0f, // 0.85f..1.20f
+    val keyFontSizeScale: Float = 1.0f, // 0.85f..1.20f
+    val showNumberRow: Boolean = true,
+    val animationsEnabled: Boolean = true,
+    val soundEnabled: Boolean = false,
+    val hapticEnabled: Boolean = true,
+    val autoCapitalization: Boolean = true,
+    val intelligentPunctuation: Boolean = true,
+    val autocorrectEnabled: Boolean = true,
+    val nextWordSuggestions: Boolean = true,
+    val spacebarSwipeMode: SpacebarSwipeMode = SpacebarSwipeMode.SWITCH_LANGUAGE,
+    val smartPasteConfig: SmartPasteConfig = SmartPasteConfig(),
+    val clipboardHistoryEnabled: Boolean = true,
+    val clipboardHistoryLimit: Int = 25,
+    val personalDictionaryLearning: Boolean = true
+)
+
+enum class ShiftState {
+    OFF,
+    SINGLE,
+    CAPS_LOCK
+}
+
+enum class KeyboardPage {
+    LETTERS,
+    SYMBOLS_1,
+    SYMBOLS_2
+}
+
+enum class KeyboardPanel {
+    KEYBOARD,
+    SMART_PASTE,
+    EMOJI,
+    TEXT_EDITING
+}
+
+data class SuggestionCandidate(
+    val text: String,
+    val isPrimary: Boolean = false,
+    val isCorrection: Boolean = false,
+    val isEmoji: Boolean = false,
+    val subtitle: String? = null
+)
+
+data class AvroResult(
+    val primary: String,
+    val alternatives: List<String>
+)

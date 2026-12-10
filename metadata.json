@@ -1,0 +1,6 @@
+{
+  "name": "LumaTyper",
+  "description": "Type Beautifully. Paste Intelligently. A native Android keyboard with English, Bangla Avro Phonetic, human-paced Smart Paste, and classic artwork themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
